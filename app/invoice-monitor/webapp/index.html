@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <title>Invoice Monitor</title>
+    <style>
+        html, body, body > div, #container, #container-uiarea {
+            height: 100%;
+        }
+        body {
+            margin: 0;
+            padding: 0;
+        }
+        #loading {
+            text-align: center;
+            padding: 50px;
+            font-family: 'SAP-icons', Arial, sans-serif;
+        }
+    </style>
+    <script
+        id="sap-ui-bootstrap"
+        src="https://ui5.sap.com/1.136.17/resources/sap-ui-core.js"
+        data-sap-ui-theme="sap_horizon"
+        data-sap-ui-resource-roots='{
+            "invoicemonitor": "./"
+        }'
+        data-sap-ui-on-init="module:sap/ui/core/ComponentSupport"
+        data-sap-ui-compat-version="edge"
+        data-sap-ui-async="true"
+        data-sap-ui-frame-options="trusted"
+        data-sap-ui-xx-bindingSyntax="complex"
+    ></script>
+</head>
+<body class="sapUiBody sapUiSizeCompact" id="content">
+    <div id="loading">
+        Loading Invoice Monitor...
+        <br/><br/>
+        <small>If prompted, use credentials: clerk / pass</small>
+    </div>
+    <div
+        data-sap-ui-component
+        data-name="invoicemonitor"
+        data-id="container"
+        data-settings='{"id" : "invoicemonitor"}'
+        data-handle-validation="true"
+    ></div>
+    <script>
+        // Hide loading message once UI5 starts
+        sap.ui.require(['sap/ui/core/Core'], function(Core) {
+            Core.ready(function() {
+                var loading = document.getElementById('loading');
+                if (loading) loading.style.display = 'none';
+            });
+        });
+    </script>
+</body>
+</html>

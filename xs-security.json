@@ -1,0 +1,48 @@
+{
+  "xsappname": "ai-invoice-ingestion",
+  "tenant-mode": "dedicated",
+  "scopes": [
+    {
+      "name": "$XSAPPNAME.InvoiceClerk",
+      "description": "Read all invoices and post individual invoices"
+    },
+    {
+      "name": "$XSAPPNAME.InvoiceAdmin",
+      "description": "Full access to all invoice operations"
+    }
+  ],
+  "attributes": [],
+  "role-templates": [
+    {
+      "name": "InvoiceClerk",
+      "description": "Invoice Clerk - can view and post invoices",
+      "scope-references": [
+        "$XSAPPNAME.InvoiceClerk"
+      ]
+    },
+    {
+      "name": "InvoiceAdmin",
+      "description": "Invoice Administrator - full access",
+      "scope-references": [
+        "$XSAPPNAME.InvoiceClerk",
+        "$XSAPPNAME.InvoiceAdmin"
+      ]
+    }
+  ],
+  "role-collections": [
+    {
+      "name": "InvoiceClerk",
+      "description": "Invoice Clerk Role Collection",
+      "role-template-references": [
+        "$XSAPPNAME.InvoiceClerk"
+      ]
+    },
+    {
+      "name": "InvoiceAdmin",
+      "description": "Invoice Admin Role Collection",
+      "role-template-references": [
+        "$XSAPPNAME.InvoiceAdmin"
+      ]
+    }
+  ]
+}

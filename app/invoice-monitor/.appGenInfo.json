@@ -1,0 +1,29 @@
+{
+  "generationParameters": {
+    "generationDate": "Sun May 10 2026 11:15:02 GMT+0500 (Pakistan Standard Time)",
+    "generatorPlatform": "CLI",
+    "serviceType": "Local CAP",
+    "metadataFilename": "",
+    "serviceUrl": "http://localhost:4004/odata/v4/ingestion/",
+    "appName": "invoice-monitor",
+    "appTitle": "Invoice Monitor",
+    "appDescription": "Monitor and manage ingested invoices, post to S/4HANA",
+    "appNamespace": "",
+    "ui5Theme": "sap_horizon",
+    "ui5Version": "1.136.17",
+    "enableCodeAssist": false,
+    "enableEslint": false,
+    "enableTypeScript": false,
+    "showMockDataInfo": false,
+    "generatorVersion": "1.18.5",
+    "template": "List Report Page V4",
+    "generatorName": "SAP Fiori Application Generator",
+    "entityRelatedConfig": [
+      {
+        "type": "Main Entity",
+        "value": "Invoices"
+      }
+    ],
+    "launchText": "To launch the generated app, start your CAP project:  and navigate to the following location in your browser:\n\nhttp://localhost:4004/invoice-monitor/webapp/index.html"
+  }
+}

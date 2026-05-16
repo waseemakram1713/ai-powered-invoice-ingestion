@@ -1,0 +1,5 @@
+code;name;descr;criticality
+RECEIVED;Received;Invoice ingested, awaiting processing;5
+INPROCESS;In Process;Posting to S/4HANA;2
+POSTED;Posted to SAP;Successfully posted;3
+FAILED;Failed;S/4HANA rejected the document;1

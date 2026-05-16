@@ -1,0 +1,2 @@
+sap.ui.require(["sap/fe/test/JourneyRunner","invoicemonitor/test/integration/FirstJourney","invoicemonitor/test/integration/pages/InvoicesList","invoicemonitor/test/integration/pages/InvoicesObjectPage"],function(e,i,n,t){"use strict";var e=new e({launchUrl:sap.ui.require.toUrl("invoicemonitor")+"/index.html"});e.run({pages:{onTheInvoicesList:n,onTheInvoicesObjectPage:t}},i.run)});
+//# sourceMappingURL=opaTests.qunit.js.map

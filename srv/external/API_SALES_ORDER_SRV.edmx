@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="1.0" xmlns:edmx="http://schemas.microsoft.com/ado/2007/06/edmx" xmlns:m="http://schemas.microsoft.com/ado/2007/08/dataservices/metadata" xmlns:sap="http://www.sap.com/Protocols/SAPData">
+  <edmx:DataServices m:DataServiceVersion="2.0">
+    <Schema Namespace="API_SALES_ORDER_SRV" xmlns="http://schemas.microsoft.com/ado/2008/09/edm" sap:schema-version="1">
+
+      <!-- Sales Order Entity Type -->
+      <EntityType Name="A_SalesOrderType" sap:content-version="1">
+        <Key>
+          <PropertyRef Name="SalesOrder"/>
+        </Key>
+        <Property Name="SalesOrder" Type="Edm.String" Nullable="false" MaxLength="10" sap:label="Sales Order"/>
+        <Property Name="SalesOrderType" Type="Edm.String" MaxLength="4" sap:label="Sales Order Type"/>
+        <Property Name="SalesOrganization" Type="Edm.String" MaxLength="4" sap:label="Sales Organization"/>
+        <Property Name="DistributionChannel" Type="Edm.String" MaxLength="2" sap:label="Distribution Channel"/>
+        <Property Name="OrganizationDivision" Type="Edm.String" MaxLength="2" sap:label="Division"/>
+        <Property Name="SoldToParty" Type="Edm.String" MaxLength="10" sap:label="Sold-to Party"/>
+        <Property Name="PurchaseOrderByCustomer" Type="Edm.String" MaxLength="35" sap:label="Customer Reference"/>
+        <Property Name="TransactionCurrency" Type="Edm.String" MaxLength="5" sap:label="Document Currency"/>
+        <Property Name="SDDocumentReason" Type="Edm.String" MaxLength="3" sap:label="Order Reason"/>
+        <Property Name="RequestedDeliveryDate" Type="Edm.DateTime" Precision="0" sap:label="Requested Delivery Date"/>
+        <Property Name="ShippingCondition" Type="Edm.String" MaxLength="2" sap:label="Shipping Conditions"/>
+        <Property Name="CompleteDeliveryIsDefined" Type="Edm.Boolean" sap:label="Complete Delivery"/>
+        <Property Name="TotalNetAmount" Type="Edm.Decimal" Precision="16" Scale="3" sap:label="Net Amount"/>
+        <Property Name="TotalCreditCheckStatus" Type="Edm.String" MaxLength="1" sap:label="Credit Status"/>
+        <Property Name="OverallDeliveryStatus" Type="Edm.String" MaxLength="1" sap:label="Delivery Status"/>
+        <Property Name="TotalBlockStatus" Type="Edm.String" MaxLength="1" sap:label="Overall Block Status"/>
+        <Property Name="CreationDate" Type="Edm.DateTime" Precision="0" sap:label="Created On"/>
+        <Property Name="CreatedByUser" Type="Edm.String" MaxLength="12" sap:label="Created By"/>
+        <Property Name="LastChangeDate" Type="Edm.DateTime" Precision="0" sap:label="Changed On"/>
+        <Property Name="LastChangeDateTime" Type="Edm.DateTimeOffset" Precision="7" sap:label="Last Change Date Time"/>
+        <NavigationProperty Name="to_Item" Relationship="API_SALES_ORDER_SRV.assoc_OrderToItem" FromRole="FromRole_assoc_OrderToItem" ToRole="ToRole_assoc_OrderToItem"/>
+        <NavigationProperty Name="to_Partner" Relationship="API_SALES_ORDER_SRV.assoc_OrderToPartner" FromRole="FromRole_assoc_OrderToPartner" ToRole="ToRole_assoc_OrderToPartner"/>
+      </EntityType>
+
+      <!-- Sales Order Item Entity Type -->
+      <EntityType Name="A_SalesOrderItemType" sap:content-version="1">
+        <Key>
+          <PropertyRef Name="SalesOrder"/>
+          <PropertyRef Name="SalesOrderItem"/>
+        </Key>
+        <Property Name="SalesOrder" Type="Edm.String" Nullable="false" MaxLength="10" sap:label="Sales Order"/>
+        <Property Name="SalesOrderItem" Type="Edm.String" Nullable="false" MaxLength="6" sap:label="Sales Order Item"/>
+        <Property Name="Material" Type="Edm.String" MaxLength="40" sap:label="Material"/>
+        <Property Name="ItemDescription" Type="Edm.String" MaxLength="40" sap:label="Item Description"/>
+        <Property Name="RequestedQuantity" Type="Edm.Decimal" Precision="15" Scale="3" sap:label="Requested Quantity"/>
+        <Property Name="RequestedQuantityUnit" Type="Edm.String" MaxLength="3" sap:label="Unit of Measure"/>
+        <Property Name="NetAmount" Type="Edm.Decimal" Precision="16" Scale="3" sap:label="Net Amount"/>
+        <Property Name="TransactionCurrency" Type="Edm.String" MaxLength="5" sap:label="Currency"/>
+        <NavigationProperty Name="to_SalesOrder" Relationship="API_SALES_ORDER_SRV.assoc_OrderToItem" FromRole="ToRole_assoc_OrderToItem" ToRole="FromRole_assoc_OrderToItem"/>
+      </EntityType>
+
+      <!-- Sales Order Partner Entity Type -->
+      <EntityType Name="A_SalesOrderHeaderPartnerType" sap:content-version="1">
+        <Key>
+          <PropertyRef Name="SalesOrder"/>
+          <PropertyRef Name="PartnerFunction"/>
+        </Key>
+        <Property Name="SalesOrder" Type="Edm.String" Nullable="false" MaxLength="10" sap:label="Sales Order"/>
+        <Property Name="PartnerFunction" Type="Edm.String" Nullable="false" MaxLength="2" sap:label="Partner Function"/>
+        <Property Name="Customer" Type="Edm.String" MaxLength="10" sap:label="Customer"/>
+        <Property Name="Supplier" Type="Edm.String" MaxLength="10" sap:label="Supplier"/>
+        <NavigationProperty Name="to_SalesOrder" Relationship="API_SALES_ORDER_SRV.assoc_OrderToPartner" FromRole="ToRole_assoc_OrderToPartner" ToRole="FromRole_assoc_OrderToPartner"/>
+      </EntityType>
+
+      <!-- Associations -->
+      <Association Name="assoc_OrderToItem" sap:content-version="1">
+        <End Type="API_SALES_ORDER_SRV.A_SalesOrderType" Multiplicity="1" Role="FromRole_assoc_OrderToItem"/>
+        <End Type="API_SALES_ORDER_SRV.A_SalesOrderItemType" Multiplicity="*" Role="ToRole_assoc_OrderToItem"/>
+        <ReferentialConstraint>
+          <Principal Role="FromRole_assoc_OrderToItem">
+            <PropertyRef Name="SalesOrder"/>
+          </Principal>
+          <Dependent Role="ToRole_assoc_OrderToItem">
+            <PropertyRef Name="SalesOrder"/>
+          </Dependent>
+        </ReferentialConstraint>
+      </Association>
+
+      <Association Name="assoc_OrderToPartner" sap:content-version="1">
+        <End Type="API_SALES_ORDER_SRV.A_SalesOrderType" Multiplicity="1" Role="FromRole_assoc_OrderToPartner"/>
+        <End Type="API_SALES_ORDER_SRV.A_SalesOrderHeaderPartnerType" Multiplicity="*" Role="ToRole_assoc_OrderToPartner"/>
+        <ReferentialConstraint>
+          <Principal Role="FromRole_assoc_OrderToPartner">
+            <PropertyRef Name="SalesOrder"/>
+          </Principal>
+          <Dependent Role="ToRole_assoc_OrderToPartner">
+            <PropertyRef Name="SalesOrder"/>
+          </Dependent>
+        </ReferentialConstraint>
+      </Association>
+
+      <!-- Entity Container -->
+      <EntityContainer Name="API_SALES_ORDER_SRV_Entities" m:IsDefaultEntityContainer="true" sap:supported-formats="atom json xlsx">
+        <EntitySet Name="A_SalesOrder" EntityType="API_SALES_ORDER_SRV.A_SalesOrderType" sap:creatable="true" sap:updatable="true" sap:deletable="true"/>
+        <EntitySet Name="A_SalesOrderItem" EntityType="API_SALES_ORDER_SRV.A_SalesOrderItemType" sap:creatable="true" sap:updatable="true" sap:deletable="true"/>
+        <EntitySet Name="A_SalesOrderHeaderPartner" EntityType="API_SALES_ORDER_SRV.A_SalesOrderHeaderPartnerType" sap:creatable="true" sap:updatable="false" sap:deletable="false"/>
+        <AssociationSet Name="assoc_OrderToItem" Association="API_SALES_ORDER_SRV.assoc_OrderToItem">
+          <End EntitySet="A_SalesOrder" Role="FromRole_assoc_OrderToItem"/>
+          <End EntitySet="A_SalesOrderItem" Role="ToRole_assoc_OrderToItem"/>
+        </AssociationSet>
+        <AssociationSet Name="assoc_OrderToPartner" Association="API_SALES_ORDER_SRV.assoc_OrderToPartner">
+          <End EntitySet="A_SalesOrder" Role="FromRole_assoc_OrderToPartner"/>
+          <End EntitySet="A_SalesOrderHeaderPartner" Role="ToRole_assoc_OrderToPartner"/>
+        </AssociationSet>
+      </EntityContainer>
+
+    </Schema>
+  </edmx:DataServices>
+</edmx:Edmx>
